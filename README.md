@@ -2,7 +2,9 @@
 
 **[🇬🇧 English](#-english)** | **[🇮🇹 Italiano](#-italiano)**
 
-![OpenFIRE Scope 3D Hero View](images/hero_3d_left.png)
+<p align="center">
+  <img src="images/scope_360_turntable.gif" alt="OpenFIRE-Scope-3D 360° Real Printed Turntable" width="760">
+</p>
 
 ---
 
@@ -23,19 +25,43 @@
   - **Optional rear optical lens seat (`Ø34.0 mm`)** retained by the knurled diopter ring (`04`).
 - **Native FreeCAD Assembly Included** — Open [`cad/OpenFIRE_Scope.FCStd`](cad/OpenFIRE_Scope.FCStd) directly in **FreeCAD 1.0+ / 26.3** (includes all 12 printable parts + 4 reference hardware solids for easy remixing).
 
-### Gallery
+### 3D Exploded Assembly (12 Printable Parts + 4 Electronic Components)
 
-| Left 3/4 (Picatinny Clamp & Switch) | Right 3/4 (Symmetrical Collars & Captive Nuts) |
-| :---: | :---: |
-| ![Left 3/4 View](images/hero_3d_left.png) | ![Right 3/4 View](images/hero_3d_right.png) |
+<p align="center">
+  <img src="images/scope_exploded_3d.gif" alt="OpenFIRE-Scope-3D Exploded Assembly Animation" width="760">
+</p>
 
-| Rear Ocular & Throw Lever | Side Profile |
-| :---: | :---: |
-| ![Ocular View](images/ocular_rear_3d.png) | ![Side Profile](images/side_profile.png) |
+### Gallery (Real 3D-Printed Prototype & CAD Technical Views)
 
-| Internal Cross-Section | Optimized 12-Part Build Plate (`250×250 mm`) |
+| Front-Left 3/4 *(Real 3D Print — PLA Matte Black + Neon Green)* | Front-Right 3/4 *(Symmetrical Collars & Captive Nuts)* |
 | :---: | :---: |
-| ![Internal Cutaway](images/internal_cutaway.png) | ![Build Plate Layout](images/build_plate_layout.png) |
+| ![Real Printed Front-Left 3/4](images/photo_front_left.jpg) | ![Real Printed Front-Right 3/4](images/photo_front_right.jpg) |
+
+| Rear Ocular & Nightforce-Style Throw Lever | Side Profile (`163.5 mm` LPVO Silhouette) |
+| :---: | :---: |
+| ![Real Printed Rear Ocular](images/photo_ocular_rear.jpg) | ![Real Printed Side Profile](images/photo_side_left.jpg) |
+
+| 3D Exploded Technical View *(HD Reference)* | Internal Cross-Section *(Electronics & Mechanical Locks)* |
+| :---: | :---: |
+| ![3D Exploded View](images/exploded_view_3d.png) | ![Internal Cutaway](images/internal_cutaway.png) |
+
+<p align="center">
+  <img src="images/build_plate_layout.png" alt="Optimized 12-Part Build Plate (250 × 250 mm)" width="760"><br>
+  <em>Optimized 12-Part Build Plate (<code>250 × 250 mm</code>) — Pre-oriented in <code>3mf/OpenFIRE_Scope_Complete_Plate.3mf</code></em>
+</p>
+
+<details>
+<summary>📐 View Studio CAD Renders (FreeCAD Reference Previews)</summary>
+
+| CAD Left 3/4 | CAD Right 3/4 |
+| :---: | :---: |
+| ![CAD Left 3/4 View](images/hero_3d_left.png) | ![CAD Right 3/4 View](images/hero_3d_right.png) |
+
+| CAD Rear Ocular | CAD Side Profile |
+| :---: | :---: |
+| ![CAD Ocular View](images/ocular_rear_3d.png) | ![CAD Side Profile](images/side_profile.png) |
+
+</details>
 
 ### Repository Structure
 
@@ -50,7 +76,7 @@ OpenFIRE-Scope-3D/
 │   └── OpenFIRE_Scope.FCStd
 ├── docs/                        # Detailed Printing & Assembly Guide (EN + IT)
 │   └── PRINTING_AND_ASSEMBLY.md
-├── images/                      # Studio renders & build plate preview
+├── images/                      # Real 360° turntable GIF, printed photos, CAD renders & build plate
 ├── README.md                    # Documentation (English + Italiano)
 └── LICENSE                      # GNU General Public License v3.0
 ```
