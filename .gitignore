@@ -1,0 +1,22 @@
+# Local development & automation tools (NOT published to GitHub)
+dev_tools/
+
+# FreeCAD backup files
+*.FCStd1
+*.FCStd2
+*.FCBak
+*.fcbak
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Slicer temporary / G-code exports
+*.gcode
+*.gcode.3mf
+
+# OS / Editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
