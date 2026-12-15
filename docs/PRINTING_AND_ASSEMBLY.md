@@ -50,7 +50,7 @@ All parts inside [`3mf/OpenFIRE_Scope_Complete_Plate.3mf`](../3mf/OpenFIRE_Scope
    - Slide the **GC9A01** straight into the front of `01` (screen facing rear ocular, 7-pin tab pointing down).
    - Seat the **ESP32-C5-Zero** into `09` with **USB-C UP** and **RF shield / 5 GHz ceramic antenna FORWARD** (bottom sits in the `3.4 mm` lower guides; protruding `1.4 mm` USB-C tip locks into the top collar with zero contact on `BOOT`/`RST` or pins).
    - Slide `09` straight into `01`: its **two bottom anti-rotation skis** engage `01`'s `23.80 mm` lower slot, keeping the USB-C port dead-vertical under the top turret hole.
-6. **Close the Front Objective Bell (`02`)**: Slide `02` straight into `01` (its L-cap locks the switch on all 6 axes and its 7 crush-ribs self-center with zero play), then fasten with `2× M3 × 8 mm` (or `M3 × 10 mm`) screws.
+6. **Close the Front Objective Bell (`02`)**: Slide `02` straight into `01` (its L-cap locks the switch on all 6 axes, its 45° CNC apron blends flush with `01`'s front buttress cheeks, and its 7 crush-ribs self-center with zero play), then fasten with `2× M3 × 8 mm` (or `M3 × 10 mm`) screws.
 7. **Turrets, Optional Rear Lens & Elastic Accent Rings**: Press-fit turrets `03` (hand-removable for `12 × 6.6 mm` USB-C cable access), `07`, and `08`; optionally seat a `Ø34.0 × 1.5–2.0 mm` flat glass lens behind `04`; snap accent rings `10` and `11` into their grooves with the tiny split facing downward.
 
 ---
@@ -97,5 +97,5 @@ Tutti i pezzi dentro [`3mf/OpenFIRE_Scope_Complete_Plate.3mf`](../3mf/OpenFIRE_S
    - Fai scorrere il **GC9A01** dritto da davanti dentro `01` (schermo verso l'oculare, linguetta 7-pin verso il basso).
    - Inserisci l'**ESP32-C5-Zero** in `09` con la **porta USB-C verso l'ALTO** e lo **schermo RF / antenna ceramica 5 GHz in AVANTI** (base nelle guide inferiori da `3.4 mm`; punta USB-C sporgente `1.4 mm` bloccata nel collare superiore senza mai toccare `BOOT`, `RST` o i pin).
    - Fai scorrere `09` dritta da davanti in `01`: i **2 pattini inferiori anti-rotazione** si infilano nel binario da `23.80 mm`, mantenendo la porta USB-C perfettamente verticale sotto il foro superiore.
-6. **Chiusura della Campana Anteriore (`02`)**: Infila `02` dritta in `01` (il dente a L blocca lo switch su 6 assi e le 7 micro-nervature autocentrano a zero gioco), poi serra con `2×` viti **M3 × 8 mm** (o **M3 × 10 mm**).
+6. **Chiusura della Campana Anteriore (`02`)**: Infila `02` dritta in `01` (il dente a L blocca lo switch su 6 assi, il raccordo a 45° si chiude a filo continuo con le guance frontali di `01` e le 7 micro-nervature autocentrano a zero gioco), poi serra con `2×` viti **M3 × 8 mm** (o **M3 × 10 mm**).
 7. **Torrette, Lente Opzionale e Anelli Bicolore**: Inserisci a pressione le torrette `03` (rimovibile a mano per collegare un cavo USB-C standard `12 × 6.6 mm`), `07` e `08`; inserisci l'eventuale vetrino piatto `Ø34.0 × 1.5–2.0 mm` dietro `04`; fai scattare gli anelli colorati `10` e `11` nelle gole con il taglio rivolto verso il basso.

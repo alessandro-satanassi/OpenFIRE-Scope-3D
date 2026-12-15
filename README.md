@@ -18,7 +18,7 @@
 - **Glue-Free Precision Internals**:
   - **GC9A01 slide-in chamber** sized for factory-soldered straight 7-pin male headers.
   - **Anti-rotation ESP32-C5-Zero cradle (`09`)** modeled on official Waveshare `28.00 × 18.00 mm` specs — grips only the bottom corners and the `1.4 mm` protruding USB-C metal tip, keeping **all 18 pins (9+9), `BOOT`/`RST` buttons, LED, and RF module 100% clear** while centering the USB-C port directly under the removable top turret cap (`03`).
-  - **Drop-in power switch bay (`SS12D00G3`)** mechanically locked on all 6 axes by an integrated L-cap on the front bell (`02`).
+  - **Drop-in power switch bay (`SS12D00G3`)** mechanically locked on all 6 axes by an integrated L-cap and seamless 45° CNC apron on the front bell (`02`), blending flush with `01`'s buttress cheeks into one monolithic block.
   - **Flat-bottom bayonet retainer (`12`)** locking the 4-pin magnetic pogo-pin dock connector against spring lift.
   - **Optional rear optical lens seat (`Ø34.0 mm`)** retained by the knurled diopter ring (`04`).
 - **Native FreeCAD Assembly Included** — Open [`cad/OpenFIRE_Scope.FCStd`](cad/OpenFIRE_Scope.FCStd) directly in **FreeCAD 1.0+ / 26.3** (includes all 12 printable parts + 4 reference hardware solids for easy remixing).
@@ -109,7 +109,7 @@ This project is released under the **GNU General Public License v3.0 (GPL-3.0)**
 - **Interni Meccanici di Precisione Senza Colla**:
   - **Camera a scorrimento per GC9A01** compatibile con l'header maschio 7-pin dritto già saldato di fabbrica.
   - **Culla anti-rotazione per ESP32-C5-Zero (`09`)** quotata sul disegno ufficiale Waveshare (`28.00 × 18.00 mm`) — blocca solo gli angoli inferiori e la punta USB-C sporgente (`1.4 mm`), lasciando **100% liberi tutti i 18 pin (9+9), i pulsanti `BOOT`/`RST`, il LED RGB e il modulo RF**, centrando la porta USB-C dritta sotto il tappo della torretta superiore (`03`).
-  - **Sede interruttore di accensione (`SS12D00G3`)** con inserimento dall'alto e blocco meccanico su 6 assi tramite dente a L integrato nella campana anteriore (`02`).
+  - **Sede interruttore di accensione (`SS12D00G3`)** con inserimento dall'alto, blocco meccanico su 6 assi tramite dente a L e raccordo continuo a 45° integrato nella campana anteriore (`02`), che si fonde a filo con le guance di `01` in un unico blocco monolitico.
   - **Fermo a baionetta (`12`)** a base piana che impedisce al connettore magnetico pogo 4-pin di sollevarsi.
   - **Sede lente estetica posteriore opzionale (`Ø34.0 mm`)** bloccata dalla ghiera diottrica zigrinata (`04`).
 - **Assieme Nativo FreeCAD Incluso** — Apri [`cad/OpenFIRE_Scope.FCStd`](cad/OpenFIRE_Scope.FCStd) direttamente in **FreeCAD 1.0+ / 26.3** (include tutti i 12 pezzi stampabili + i 4 modelli hardware di riferimento per eventuali remix).
