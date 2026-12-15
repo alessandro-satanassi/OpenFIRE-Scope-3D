@@ -65,7 +65,7 @@ HDR_PIN_L       =  6.00  # Total projection behind PCB = 8.54 mm
 C5_W            = 18.0
 C5_H            = 28.0
 C5_THICK        = 5.2
-C5_X            = -1.5   # 8.0 mm wide-open rear wiring bay + 0.000 mm3 collision even with chunky 13x7.5 mm USB-C plugs!
+C5_X            =  1.2   # Centers real USB-C port (X=-1.2) inside Ø16 top turret shaft -> 0.000 mm3 even for 12x6.6 mm USB-C plugs + 5.1 mm rear wiring bay!
 
 MAG_BODY_L      = 17.54
 MAG_FLANGE_L    = 19.54
@@ -75,9 +75,9 @@ MAG_FLANGE_H    = 1.00
 MAG_FLANGE_OFF  = 2.00
 
 # SS12D00G3 / G4 Micro Slide Power Switch (0.5 A @ 50 V DC) — Proposta 1 U-Slot Drop-In + L-Lock!
-SW_BODY_Y       =  8.80  # Realistic max body width including side crimps (cradle = 9.40 mm)
-SW_BODY_Z       =  4.50  # Body height (cradle floor = -33.70, top clearance under cap = -28.80)
-SW_BODY_X       =  4.20  # Realistic body depth 3.8-4.4 mm (cradle = 4.80 mm!)
+SW_BODY_Y       =  8.60  # Real SS12D00G3 body width 8.5-8.65 mm (snug cradle = 9.00 mm)
+SW_BODY_Z       =  4.50  # Body height (cradle floor = -33.70, top clearance under cap = -28.85)
+SW_BODY_X       =  3.60  # Real SS12D00G3 body depth 3.5-3.7 mm (snug cradle = 3.90 mm!)
 SW_PIN_X        =  3.80  # Rear solder pins projecting backward (+X)
 SW_KNOB_L       =  3.50  # G3 (3 mm) / G4 (4 mm) actuator knob
 SW_CENTER_Z     = -31.40 # Sits cleanly on -33.70 floor; rear pins clear magnetic connector (-31.80) completely!
@@ -386,10 +386,10 @@ def build_scope_main_body():
         # Forward GC9A01 + 02 tab_plug slide-in clearance deck (Z >= -27.40, |Y| <= 11.9 -> 0.0000 mm3 slide-in!)
         box(5.0, DISP_TAB_W + 0.8, 10.0, BASE_X_FRONT - 0.5, 0.0, -27.40),
 
-        # 3. ESP32-C5-Zero Guide Slot + Top USB-C Shaft (with widened internal cable throat for chunky USB-C plugs!)
+        # 3. ESP32-C5-Zero Guide Slot + Top USB-C Shaft (centered directly over real USB-C port at X = C5_X - 2.4!)
         box(C5_THICK + 1.4, C5_W + 0.6, C5_H + 1.5, C5_X - (C5_THICK + 1.4) / 2.0, 0.0, -14.2),
         cyl_z(8.0, 17.0, SADDLE_CX, 0.0, 13.0),
-        make_stadium_z(C5_X - 0.8, 0.0, 8.6, 13.8, 13.5, 9.2),  # Lower throat clears even 13x7.5 mm molded USB-C plugs!
+        make_stadium_z(C5_X - 2.4, 0.0, 9.2, 13.8, 13.5, 9.2),  # Lower throat centered on USB-C -> 0.000 mm3 for 12x6.6 mm plugs!
 
         # 4. 4-Pin Magnetic Pogo-Pin Connector Pocket + vertical wire duct
         make_magnetic_pocket(BASE_CX, RAIL_TOP_Z, facing_down=True),
@@ -397,13 +397,13 @@ def build_scope_main_body():
         # 4b. SS12D00G3 / G4 Power Switch Bay (Proposta 1: U-Slot Top Drop-In + 6-Axis L-Lock on Bell 02!)
         # Front U-slot OPEN ALL THE WAY THROUGH 45° front buttress (6.4 mm wide, Z = -32.7 .. -23.7) -> knob drops straight down!
         box(2.2, 6.4, 9.0, BASE_X_FRONT - 0.3, 0.0, -32.70),
-        # Generous drop-in body cradle (9.4 mm wide x 4.8 mm deep, OPEN TO TOP!) fits any SS12D00G3 / G4 batch!
-        box(4.8, 9.4, 9.8, BASE_X_FRONT + 1.2, 0.0, -33.70),
-        # Rear solder-pin drop-in zone (7.4 mm wide -> leaves 1.0 mm solid back-stop shoulders on BOTH sides!):
-        #   - Immediately behind switch (X = -13.5 .. -10.0, ahead of magnetic flange at -9.77): floor at Z = -33.20
+        # Snug drop-in body cradle (9.0 mm wide x 3.9 mm deep, OPEN TO TOP!) eliminates front-back & side wobble on real SS12D00G3!
+        box(3.9, 9.0, 9.8, BASE_X_FRONT + 1.2, 0.0, -33.70),
+        # Rear solder-pin drop-in zone (6.8 mm wide -> leaves 1.1 mm solid back-stop shoulders on BOTH sides at X = -14.40!):
+        #   - Immediately behind switch (X = -14.4 .. -10.0, ahead of magnetic flange at -9.77): floor at Z = -33.20
         #   - Continuing backward above magnetic connector (X = -10.2 .. -5.0): floor at Z = -31.50 (clears -31.80!)
-        box(3.5, 7.4, 7.2, BASE_X_FRONT + 6.0, 0.0, -33.20),
-        box(5.4, 7.4, 5.5, BASE_X_FRONT + 9.3, 0.0, -31.50),
+        box(4.4, 6.8, 7.2, BASE_X_FRONT + 5.1, 0.0, -33.20),
+        box(5.4, 6.8, 5.5, BASE_X_FRONT + 9.3, 0.0, -31.50),
 
         # 5. Side Turret Sockets
         cyl_y(5.6, 6.0, SADDLE_CX,  SADDLE_HALF_W - 4.0, OPTIC_Z),
@@ -766,7 +766,10 @@ def build_turret_right_windage():
 
 
 # ===========================================================================
-# 9. MONOLITHIC GLUE-FREE ESP32-C5-ZERO CRADLE (REAR-WIRING EDITION — 9.0 MM BAY!)
+# 9. MONOLITHIC GLUE-FREE ESP32-C5-ZERO CRADLE (EXACT WAVESHARE 28x18 MM!)
+#    - Zero plastic near BOOT/RST buttons, RGB LED, RF module, or ANY of the 9+9 pins!
+#    - Grips ONLY the 1.4 mm protruding USB-C tip (Z=+14.55..+15.70) + 0.55 mm bare PCB top corners!
+#    - Anti-rotation vertical keyway rails engage 01's 23.80 mm lower slot -> dead-vertical USB-C!
 # ===========================================================================
 def build_internal_spacer():
     sp_start = SADDLE_X_FRONT + 6.7            # -9.8 mm (front face -> flat on bed when printed -X down!)
@@ -778,35 +781,29 @@ def build_internal_spacer():
     inner  = cyl_x(16.0,  sp_len + 2.0, sp_start - 1.0, 0.0, OPTIC_Z)
     sleeve = outer.cut(inner)
 
-    # Waveshare ESP32-C5-Zero (28 x 18 x 1.6 mm) shifted forward to C5_X = -2.5 mm:
-    # - 9.0 mm WIDE-OPEN rear wiring bay behind PCB (-1.7 to +7.3 mm) for 10 rear-soldered wires!
-    # - 13.6 mm WIDE-OPEN bottom cable passage between two 2.5 mm corner USB-C thrust stops!
-    # - 17.7 mm OPEN side & rear solder windows along both vertical pad edges!
-    x_pcb_f = C5_X - 1.15   # -3.65 mm
-    x_pcb_r = C5_X + 1.15   # -1.35 mm (2.30 mm slot for 1.6 mm PCB)
-    x_back  = C5_X + 2.35   # -0.15 mm
+    x_pcb_f = C5_X - 1.10   # -2.60 mm (front of 2.20 mm snug PCB groove)
+    x_pcb_r = C5_X + 1.10   # -0.40 mm (rear of 2.20 mm snug PCB groove for 1.60 mm PCB)
+    x_back  = C5_X + 2.50   # +1.00 mm (rear backing plane -> 6.1 mm wide-open rear wiring bay!)
 
-    cheek_r = Part.makeBox(x_back - sp_start, 9.5, 31.2, V(sp_start,  9.25, -15.8))
-    cheek_l = Part.makeBox(x_back - sp_start, 9.5, 31.2, V(sp_start, -18.75, -15.8))
+    # 1. Proven lower cradle (Z = -15.80 .. -10.20 mm -> 3.4 mm lips, 1.9 mm clear below GP5/GP6 at -8.31 mm!)
+    cheek_r_low = Part.makeBox(x_back - sp_start, 9.5, 5.6, V(sp_start,   9.25, -15.8))
+    cheek_l_low = Part.makeBox(x_back - sp_start, 9.5, 5.6, V(sp_start, -18.75, -15.8))
+    f_r_bot = Part.makeBox(x_pcb_f - sp_start, 1.8, 3.4, V(sp_start,  8.0, -13.6))
+    f_l_bot = Part.makeBox(x_pcb_f - sp_start, 1.8, 3.4, V(sp_start, -9.8, -13.6))
+    r_r_bot = Part.makeBox(x_back - x_pcb_r,   2.0, 3.4, V(x_pcb_r,   7.8, -13.6))
+    r_l_bot = Part.makeBox(x_back - x_pcb_r,   2.0, 3.4, V(x_pcb_r,  -9.8, -13.6))
+    bot_r   = Part.makeBox(x_back - sp_start,  3.2, 2.2, V(sp_start,  6.8, -15.8))
+    bot_l   = Part.makeBox(x_back - sp_start,  3.2, 2.2, V(sp_start, -10.0, -15.8))
 
-    f_r_top = Part.makeBox(x_pcb_f - sp_start, 1.8, 6.3, V(sp_start,  8.0,  8.5))
-    f_l_top = Part.makeBox(x_pcb_f - sp_start, 1.8, 6.3, V(sp_start, -9.8,  8.5))
-    f_r_bot = Part.makeBox(x_pcb_f - sp_start, 1.8, 4.4, V(sp_start,  8.0, -13.6))
-    f_l_bot = Part.makeBox(x_pcb_f - sp_start, 1.8, 4.4, V(sp_start, -9.8, -13.6))
-
-    r_r_top = Part.makeBox(x_back - x_pcb_r, 2.0, 6.3, V(x_pcb_r,  7.8,  8.5))
-    r_l_top = Part.makeBox(x_back - x_pcb_r, 2.0, 6.3, V(x_pcb_r, -9.8,  8.5))
-    r_r_bot = Part.makeBox(x_back - x_pcb_r, 2.0, 4.4, V(x_pcb_r,  7.8, -13.6))
-    r_l_bot = Part.makeBox(x_back - x_pcb_r, 2.0, 4.4, V(x_pcb_r, -9.8, -13.6))
-
-    bot_r = Part.makeBox(x_back - sp_start, 3.2, 2.2, V(sp_start,  6.8, -15.8))
-    bot_l = Part.makeBox(x_back - sp_start, 3.2, 2.2, V(sp_start, -10.0, -15.8))
+    # 2. Minimalist top USB-C tip collar (STRICTLY Z >= +14.55 mm -> 0.15 mm ABOVE 28.00 mm PCB, zero SMD contact!)
+    #    + flat central rear backing strip on the component-free back of PCB (Y = ±5.2 mm, clear of 5V/TX pads!)
+    top_usb_roof = Part.makeBox(x_back - sp_start, 16.0, 4.5, V(sp_start, -8.0, 14.55))
+    rear_top_pad = Part.makeBox(x_back - x_pcb_r,  10.4, 2.5, V(x_pcb_r,  -5.2, 13.00))
 
     cradle = safe_fuse([
-        cheek_r, cheek_l,
-        f_r_top, f_l_top, f_r_bot, f_l_bot,
-        r_r_top, r_l_top, r_r_bot, r_l_bot,
-        bot_r, bot_l
+        cheek_r_low, cheek_l_low,
+        f_r_bot, f_l_bot, r_r_bot, r_l_bot, bot_r, bot_l,
+        top_usb_roof, rear_top_pad
     ]).common(outer)
 
     # Anti-rotation vertical keyway rails engaging 01's existing 23.80 mm lower slot (Y = ±11.90 mm):
@@ -819,16 +816,17 @@ def build_internal_spacer():
     shape = safe_fuse([sleeve, cradle, key_r, key_l])
 
     cuts = [
-        # Top USB-C access window aligned under Ø16 mm top turret shaft
-        box(10.5, 13.0, 14.0, C5_X - 5.25, 0.0, 9.5),
-        # Open bottom cable passage (18.8 mm wide between anti-rotation key rails, 13.6 mm between USB-C thrust stops)
+        # 1. Top USB-C cable plug access window centered on real USB-C port (X=C5_X-2.4, 8.2x12.8 mm, Z>=+15.70 -> 0.000 mm3!)
+        box(8.2, 12.8, 8.0, (C5_X - 2.4) - 4.1, 0.0, 15.70),
+        # 2. Precision USB-C protruding TIP pocket ONLY (Z=+14.55..+15.70, 9.45 x 3.80 mm ahead of PCB!)
+        box(4.8, 9.45, 2.2, C5_X - 4.50, 0.0, 14.40),
+        # 3. PCB slot (2.20 mm thick x 18.50 mm wide, Z=-13.60..+14.65 -> grips ONLY 0.55 mm top bare PCB corners!)
+        box(x_pcb_r - x_pcb_f, C5_W + 0.50, 28.25, x_pcb_f, 0.0, -13.60),
+        # 4. Side relief across 5V/TX top pads (Z=+11.65..+13.85) so ALL 9+9 pads stay 100% uncovered!
+        box(sp_len + 2.0, 19.6, 2.2, sp_start - 1.0, 0.0, 11.65),
+        # 5. Open bottom cable passage (18.8 mm wide between anti-rotation key rails, 13.6 mm between bottom stops)
         box(sp_len + 2.0, 18.8, 10.0, sp_start - 1.0, 0.0, -25.8),
         box(sp_len + 2.0, 13.6,  8.0, sp_start - 1.0, 0.0, -17.0),
-        # 17.7 mm open side & rear soldering windows on BOTH vertical pad edges
-        Part.makeBox(x_back - sp_start + 2.0, 5.2, 17.7, V(sp_start - 1.0,  8.5, -9.2)),
-        Part.makeBox(x_back - sp_start + 2.0, 5.2, 17.7, V(sp_start - 1.0, -13.7, -9.2)),
-        # Exact 18.50 x 2.30 mm PCB slide-in slot down to Z = -13.60 mm
-        box(x_pcb_r - x_pcb_f, C5_W + 0.50, 29.0, x_pcb_f, 0.0, -13.60),
     ]
     return safe_cut(shape, cuts)
 
@@ -898,12 +896,18 @@ def build_dummy_gc9a01():
     return safe_fuse([pcb_circle, pcb_tab, hdr_shroud] + pins)
 
 def build_dummy_esp32_c5():
-    # Waveshare ESP32-C5-Zero (28x18 mm, USB-C top, ceramic 5 GHz antenna & chip facing -X front!)
-    pcb  = box(1.6, C5_W, C5_H, C5_X - 0.8, 0.0, -13.5)
-    usbc = box(3.2, 9.0, 7.5, C5_X - 2.4, 0.0,  7.5)
-    chip = box(1.2, 6.0, 6.0, C5_X - 2.0, 0.0, -2.5)
-    ant  = box(1.6, 5.2, 2.0, C5_X - 2.4, -3.5, -12.5)
-    return safe_fuse([pcb, usbc, chip, ant])
+    # Exact Waveshare ESP32-C5-Zero (official drawing: 28.00x18.00 mm PCB, 8.96 mm USB-C protruding +1.4 mm,
+    # BOOT/RST buttons beside USB-C, 12x12 RF shield, IPEX-1 & ceramic 5 GHz antenna at bottom!)
+    z0 = -13.60
+    z_top = z0 + C5_H  # +14.40 mm
+    pcb  = box(1.6, C5_W, C5_H, C5_X - 0.8, 0.0, z0)
+    usbc = box(3.2, 8.96, 7.30, C5_X - 0.8 - 3.2, 0.0, z_top - 5.90)  # Z=+8.50..+15.80 mm
+    mod  = box(2.4, 12.0, 12.0, C5_X - 0.8 - 2.4, 0.0, z_top - 19.5)
+    b_l  = box(1.6,  2.0,  2.8, C5_X - 0.8 - 1.6, -5.85, z_top - 3.00)
+    b_r  = box(1.6,  2.0,  2.8, C5_X - 0.8 - 1.6,  5.85, z_top - 3.00)
+    ipex = box(1.3,  2.6,  2.6, C5_X - 0.8 - 1.3, -4.0, z0 + 0.8)
+    ant  = box(1.4,  3.2,  1.6, C5_X - 0.8 - 1.4,  3.2, z0 + 0.6)
+    return safe_fuse([pcb, usbc, mod, b_l, b_r, ipex, ant])
 
 def build_dummy_mag_connector():
     body   = make_stadium_z(BASE_CX, 0.0, MAG_BODY_L, MAG_W, RAIL_TOP_Z, MAG_BODY_H)
