@@ -3,7 +3,9 @@
 **[🇬🇧 English](#-english)** | **[🇮🇹 Italiano](#-italiano)**
 
 <p align="center">
-  <img src="images/scope_360_turntable.gif" alt="OpenFIRE-Scope-3D 360° Real Printed Turntable" width="760">
+  <img src="images/scope_360_turntable.gif" alt="OpenFIRE-Scope-3D 360° Real Printed Turntable" width="760"><br>
+  <em>📸 <strong>Real 3D-printed &amp; assembled prototype</strong> — 360° animation created from real photographs (not a 3D render).<br>
+  📸 <strong>Prototipo reale stampato in 3D e assemblato</strong> — animazione 360° tratta da foto reali (non un render 3D).</em>
 </p>
 
 ---
@@ -32,6 +34,8 @@
 </p>
 
 ### Gallery (Real 3D-Printed Prototype & CAD Technical Views)
+
+> 📸 **Real Photos:** Both the 360° animation at the top and the 4 photos below are captured from **real photographs** of an actual 3D-printed and assembled prototype (PLA Matte Black + Neon Green accent rings), isolated onto a dark studio backdrop.
 
 | Front-Left 3/4 *(Real 3D Print — PLA Matte Black + Neon Green)* | Front-Right 3/4 *(Symmetrical Collars & Captive Nuts)* |
 | :---: | :---: |
@@ -126,6 +130,8 @@ This project is released under the **GNU General Public License v3.0 (GPL-3.0)**
 ## 🇮🇹 Italiano
 
 **Scocca stampabile 3D per mirino tattico wireless LPVO** progettata per **lightgun OpenFIRE** — costruita attorno a un **display tondo IPS da 1.28" (GC9A01)**, una scheda **Waveshare ESP32-C5-Zero (Wi-Fi 6 / 5 GHz)**, un **vero attacco Picatinny MIL-STD-1913 a doppia coda di rondine** e un **montaggio meccanico senza colla**.
+
+> 📸 **Foto reali:** L'animazione 360° in cima alla pagina e le 4 foto nella galleria sono **tratte da foto reali** di un prototipo effettivamente stampato in 3D e assemblato (PLA Nero + anelli Verde Neon, scontornate su sfondo studio scuro — non sono render 3D).
 
 ### Caratteristiche Principali
 
