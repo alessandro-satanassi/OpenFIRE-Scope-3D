@@ -1,6 +1,6 @@
 # OpenFIRE-Scope-3D
 
-**[🇬🇧 English](#-english)** | **[🇮🇹 Italiano](#-italiano)**
+**[🇬🇧 English](#-english)** | **[🇮🇹 Italiano](#-italiano)** | **[🌐 OpenFIRE ESP32 Hub](https://alessandro-satanassi.github.io/OpenFIRE-ESP32)** | **[⚡ Firmware ESP32](https://github.com/alessandro-satanassi/OpenFIRE-Firmware-ESP32)** | **[🖥️ Scope Daemon](https://github.com/alessandro-satanassi/OpenFIRE-Scope-Daemon)**
 
 <p align="center">
   <img src="images/scope_360_turntable.gif" alt="OpenFIRE-Scope-3D 360° Real Printed Turntable" width="760"><br>
@@ -121,6 +121,17 @@ See the full step-by-step guide: 📘 **[Printing & Assembly Guide (English)](do
 
 The complete assembly — including all 12 printable parts and the 4 reference electronics models (`GC9A01`, `ESP32-C5-Zero`, `SS12D00G3`, 4-pin magnetic pogo) — is provided in [`cad/OpenFIRE_Scope.FCStd`](cad/OpenFIRE_Scope.FCStd) (created with **FreeCAD 26.3**, compatible with FreeCAD 1.0+).
 
+### OpenFIRE ESP32 Ecosystem
+
+This 3D enclosure is part of the **OpenFIRE ESP32** ecosystem — explore the companion projects for firmware, host software, and documentation:
+
+| Project | Description | Link |
+| :--- | :--- | :--- |
+| **🌐 OpenFIRE ESP32 Hub** | Main project hub, overview, guides & ecosystem documentation | [alessandro-satanassi.github.io/OpenFIRE-ESP32](https://alessandro-satanassi.github.io/OpenFIRE-ESP32) |
+| **⚡ OpenFIRE-Firmware-ESP32** | Main ESP32 / ESP32-C5 firmware repository for OpenFIRE lightguns & wireless scope | [github.com/alessandro-satanassi/OpenFIRE-Firmware-ESP32](https://github.com/alessandro-satanassi/OpenFIRE-Firmware-ESP32) |
+| **🖥️ OpenFIRE-Scope-Daemon** | Host daemon streaming live crosshair/game telemetry to the wireless scope | [github.com/alessandro-satanassi/OpenFIRE-Scope-Daemon](https://github.com/alessandro-satanassi/OpenFIRE-Scope-Daemon) |
+| **📐 OpenFIRE-Scope-3D** *(this repo)* | 3D-printable tactical LPVO enclosure (STL, 3MF, FreeCAD assembly) | — |
+
 ### License
 
 This project is released under the **GNU General Public License v3.0 (GPL-3.0)** — see the [LICENSE](LICENSE) file for details.
@@ -181,6 +192,17 @@ Consulta la guida completa passo-passo: 📗 **[Guida Stampa e Montaggio (Italia
 ### Personalizzazione (FreeCAD)
 
 L'intero assieme — comprensivo dei 12 pezzi stampabili e dei 4 modelli elettronici di riferimento (`GC9A01`, `ESP32-C5-Zero`, `SS12D00G3`, connettore magnetico 4-pin) — è incluso in [`cad/OpenFIRE_Scope.FCStd`](cad/OpenFIRE_Scope.FCStd) (creato con **FreeCAD 26.3**, compatibile con FreeCAD 1.0+).
+
+### Ecosistema OpenFIRE ESP32
+
+Questa scocca 3D fa parte dell'ecosistema **OpenFIRE ESP32** — qui trovi l'hub principale, il firmware e il demone host dedicati al mirino wireless:
+
+| Progetto | Descrizione | Link |
+| :--- | :--- | :--- |
+| **🌐 Hub OpenFIRE ESP32** | Portale principale dell'ecosistema OpenFIRE ESP32, guide e panoramica completa | [alessandro-satanassi.github.io/OpenFIRE-ESP32](https://alessandro-satanassi.github.io/OpenFIRE-ESP32) |
+| **⚡ OpenFIRE-Firmware-ESP32** | Repository principale del firmware ESP32 / ESP32-C5 per lightgun OpenFIRE e mirino | [github.com/alessandro-satanassi/OpenFIRE-Firmware-ESP32](https://github.com/alessandro-satanassi/OpenFIRE-Firmware-ESP32) |
+| **🖥️ OpenFIRE-Scope-Daemon** | Demone host per inviare video/mirino e telemetria al mirino wireless | [github.com/alessandro-satanassi/OpenFIRE-Scope-Daemon](https://github.com/alessandro-satanassi/OpenFIRE-Scope-Daemon) |
+| **📐 OpenFIRE-Scope-3D** *(questo repo)* | Scocca tattica LPVO stampabile 3D (STL, 3MF, assieme FreeCAD) | — |
 
 ### Licenza
 

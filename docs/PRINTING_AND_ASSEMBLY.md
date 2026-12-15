@@ -53,6 +53,13 @@ All parts inside [`3mf/OpenFIRE_Scope_Complete_Plate.3mf`](../3mf/OpenFIRE_Scope
 6. **Close the Front Objective Bell (`02`)**: Slide `02` straight into `01` (its L-cap locks the switch on all 6 axes, its 45° CNC apron blends flush with `01`'s front buttress cheeks, and its 7 crush-ribs self-center with zero play), then fasten with `2× M3 × 8 mm` (or `M3 × 10 mm`) screws.
 7. **Turrets, Optional Rear Lens & Elastic Accent Rings**: Press-fit turrets `03` (hand-removable for `12 × 6.6 mm` USB-C cable access), `07`, and `08`; optionally seat a `Ø34.0 × 1.5–2.0 mm` flat glass lens behind `04`; snap accent rings `10` and `11` into their grooves with the tiny split facing downward.
 
+### 4. Firmware & Host Software (OpenFIRE ESP32 Ecosystem)
+
+Once assembled, flash the scope firmware and set up the companion host daemon from the official ecosystem repositories:
+- **🌐 OpenFIRE ESP32 Hub**: https://alessandro-satanassi.github.io/OpenFIRE-ESP32
+- **⚡ Firmware (`OpenFIRE-Firmware-ESP32`)**: https://github.com/alessandro-satanassi/OpenFIRE-Firmware-ESP32
+- **🖥️ Scope Daemon (`OpenFIRE-Scope-Daemon`)**: https://github.com/alessandro-satanassi/OpenFIRE-Scope-Daemon
+
 ---
 
 ## 🇮🇹 Italiano
@@ -99,3 +106,10 @@ Tutti i pezzi dentro [`3mf/OpenFIRE_Scope_Complete_Plate.3mf`](../3mf/OpenFIRE_S
    - Fai scorrere `09` dritta da davanti in `01`: i **2 pattini inferiori anti-rotazione** si infilano nel binario da `23.80 mm`, mantenendo la porta USB-C perfettamente verticale sotto il foro superiore.
 6. **Chiusura della Campana Anteriore (`02`)**: Infila `02` dritta in `01` (il dente a L blocca lo switch su 6 assi, il raccordo a 45° si chiude a filo continuo con le guance frontali di `01` e le 7 micro-nervature autocentrano a zero gioco), poi serra con `2×` viti **M3 × 8 mm** (o **M3 × 10 mm**).
 7. **Torrette, Lente Opzionale e Anelli Bicolore**: Inserisci a pressione le torrette `03` (rimovibile a mano per collegare un cavo USB-C standard `12 × 6.6 mm`), `07` e `08`; inserisci l'eventuale vetrino piatto `Ø34.0 × 1.5–2.0 mm` dietro `04`; fai scattare gli anelli colorati `10` e `11` nelle gole con il taglio rivolto verso il basso.
+
+### 4. Firmware e Software Host (Ecosistema OpenFIRE ESP32)
+
+Terminato il montaggio meccanico, carica il firmware sul microcontrollore e configura il demone host dai repository ufficiali dell'ecosistema:
+- **🌐 Hub Principale OpenFIRE ESP32**: https://alessandro-satanassi.github.io/OpenFIRE-ESP32
+- **⚡ Firmware (`OpenFIRE-Firmware-ESP32`)**: https://github.com/alessandro-satanassi/OpenFIRE-Firmware-ESP32
+- **🖥️ Demone Scope (`OpenFIRE-Scope-Daemon`)**: https://github.com/alessandro-satanassi/OpenFIRE-Scope-Daemon
